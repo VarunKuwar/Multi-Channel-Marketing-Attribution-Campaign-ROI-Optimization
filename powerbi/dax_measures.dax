@@ -1,0 +1,157 @@
+// ============================================================================
+// dax_measures.dax
+// Copy-paste DAX measures for Power BI Desktop
+// Recommended: Create a disconnected table `_Measures` (Home -> Enter Data)
+// and organize these measures into Display Folders.
+// Note: Paid ROI/CAC measures explicitly exclude `UNATTRIBUTED` organic
+// traffic so organic demand never inflates Paid ROAS or deflates Paid CAC.
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. Spend & Traffic Funnel
+// ----------------------------------------------------------------------------
+Total Spend (INR) =
+SUM( fact_ad_spend[spend_inr] )
+
+Total Impressions =
+SUM( fact_ad_spend[impressions] )
+
+Total Clicks =
+SUM( fact_ad_spend[clicks] )
+
+CTR % =
+DIVIDE( [Total Clicks], [Total Impressions], 0 )
+
+CPC =
+DIVIDE( [Total Spend (INR)], [Total Clicks], 0 )
+
+// ----------------------------------------------------------------------------
+// 2. Paid Conversions, Revenue & ROAS (Excludes UNATTRIBUTED Organic)
+// ----------------------------------------------------------------------------
+Paid Signups =
+CALCULATE(
+    COUNTROWS( fact_conversions ),
+    dim_campaign[campaign_id] <> "UNATTRIBUTED"
+)
+
+New Converted Customers =
+CALCULATE(
+    SUM( fact_conversions[converted] ),
+    dim_campaign[campaign_id] <> "UNATTRIBUTED"
+)
+
+First-Order Revenue (INR) =
+CALCULATE(
+    SUM( fact_conversions[first_order_value] ),
+    dim_campaign[campaign_id] <> "UNATTRIBUTED"
+)
+
+Total Revenue (90d) =
+CALCULATE(
+    SUM( fact_conversions[total_90d_revenue] ),
+    dim_campaign[campaign_id] <> "UNATTRIBUTED"
+)
+
+Organic Revenue (90d) =
+CALCULATE(
+    SUM( fact_conversions[total_90d_revenue] ),
+    dim_campaign[campaign_id] = "UNATTRIBUTED"
+)
+
+First-Order ROAS =
+DIVIDE( [First-Order Revenue (INR)], [Total Spend (INR)], 0 )
+
+Blended ROAS =
+DIVIDE( [Total Revenue (90d)], [Total Spend (INR)], 0 )
+
+// ----------------------------------------------------------------------------
+// 3. Unit Economics: CAC, 90-Day LTV, LTV:CAC & QoQ Trend
+// ----------------------------------------------------------------------------
+Overall CAC =
+DIVIDE( [Total Spend (INR)], [New Converted Customers], 0 )
+
+Prior Quarter CAC =
+CALCULATE(
+    [Overall CAC],
+    DATEADD( dim_date[date], -1, QUARTER )
+)
+
+QoQ CAC Change % =
+DIVIDE( [Overall CAC] - [Prior Quarter CAC], [Prior Quarter CAC], 0 )
+
+90-Day LTV =
+DIVIDE( [Total Revenue (90d)], [New Converted Customers], 0 )
+
+LTV:CAC Ratio =
+DIVIDE( [90-Day LTV], [Overall CAC], 0 )
+
+Repeat Buyers (90d) =
+CALCULATE(
+    COUNTROWS( fact_conversions ),
+    fact_conversions[converted] = 1,
+    fact_conversions[repeat_orders_90d] > 0,
+    dim_campaign[campaign_id] <> "UNATTRIBUTED"
+)
+
+Repeat Purchase Rate % =
+DIVIDE( [Repeat Buyers (90d)], [New Converted Customers], 0 )
+
+// ----------------------------------------------------------------------------
+// 4. Leaky Campaign Governance
+// ----------------------------------------------------------------------------
+Leaky Campaign Spend =
+CALCULATE(
+    [Total Spend (INR)],
+    dim_campaign[is_leaky_flag] = 1
+)
+
+Leaky Spend Share % =
+DIVIDE( [Leaky Campaign Spend], [Total Spend (INR)], 0 )
+
+Leaky Status Color =
+IF(
+    SELECTEDVALUE( dim_campaign[is_leaky_flag] ) = 1,
+    "#DC2626",
+    IF( [LTV:CAC Ratio] >= 5.0, "#0D9488", "#1B365D" )
+)
+
+// ----------------------------------------------------------------------------
+// 5. Landing Page A/B Test (Control vs. Variant_B)
+// ----------------------------------------------------------------------------
+Control CVR % =
+VAR CtrlUsers =
+    CALCULATE( COUNTROWS( fact_conversions ), fact_conversions[experiment_group] = "Control" )
+VAR CtrlConv =
+    CALCULATE( SUM( fact_conversions[converted] ), fact_conversions[experiment_group] = "Control" )
+RETURN
+DIVIDE( CtrlConv, CtrlUsers, 0 )
+
+Variant_B CVR % =
+VAR VarBUsers =
+    CALCULATE( COUNTROWS( fact_conversions ), fact_conversions[experiment_group] = "Variant_B" )
+VAR VarBConv =
+    CALCULATE( SUM( fact_conversions[converted] ), fact_conversions[experiment_group] = "Variant_B" )
+RETURN
+DIVIDE( VarBConv, VarBUsers, 0 )
+
+A/B Test Conversion Lift % =
+DIVIDE( [Variant_B CVR %] - [Control CVR %], [Control CVR %], 0 )
+
+A/B Z-Statistic =
+VAR nA = CALCULATE( COUNTROWS( fact_conversions ), fact_conversions[experiment_group] = "Control" )
+VAR nB = CALCULATE( COUNTROWS( fact_conversions ), fact_conversions[experiment_group] = "Variant_B" )
+VAR xA = CALCULATE( SUM( fact_conversions[converted] ), fact_conversions[experiment_group] = "Control" )
+VAR xB = CALCULATE( SUM( fact_conversions[converted] ), fact_conversions[experiment_group] = "Variant_B" )
+VAR pA = DIVIDE( xA, nA, 0 )
+VAR pB = DIVIDE( xB, nB, 0 )
+VAR pPool = DIVIDE( xA + xB, nA + nB, 0 )
+VAR sePool = SQRT( pPool * ( 1 - pPool ) * ( DIVIDE( 1, nA, 0 ) + DIVIDE( 1, nB, 0 ) ) )
+RETURN
+DIVIDE( pB - pA, sePool, 0 )
+
+A/B Significance Verdict =
+IF(
+    ABS( [A/B Z-Statistic] ) >= 1.96,
+    "PASS (p < 0.05)",
+    "FAIL (Not Significant)"
+)

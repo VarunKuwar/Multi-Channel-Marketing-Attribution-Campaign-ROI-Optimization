@@ -1,0 +1,13 @@
+campaign_id,campaign_name,channel_id,channel_name,campaign_objective,target_region,is_leaky_flag,status_flag,recommended_action
+CAMP_EA_COUPON,Aff_Coupon_Aggregator_Blasts,CH_EA,Email/Affiliate,Conversion,North,1,"Leaky: High Signups, <8% 90d Repeat & LTV:CAC < 1.5x",Cut 85% Spend & Sunset Discount Bait
+CAMP_EA_PARTNER,Aff_Editorial_Wellness_Partners,CH_EA,Email/Affiliate,Conversion,West,0,Top Performer (Scale),Scale Budget (+25% to +45%)
+CAMP_EA_VIP,Email_VIP_Referral_Winback,CH_EA,Email/Affiliate,Retargeting,Pan-India,0,Top Performer (Scale),Scale Budget (+25% to +45%)
+CAMP_GS_BRAND,GS_Brand_Exact_Search,CH_GS,Google Search,Conversion,Pan-India,0,Top Performer (Scale),Scale Budget (+25% to +45%)
+CAMP_GS_CORE,GS_NonBrand_Skincare_Core,CH_GS,Google Search,Conversion,West,0,Core Performer (Healthy),Scale Selectively (+20% to +50%)
+CAMP_GS_SHOP,GS_Shopping_Bestsellers,CH_GS,Google Search,Conversion,South,0,Core Performer (Healthy),Scale Selectively (+20% to +50%)
+CAMP_META_FLASH,Meta_Broad_Flash50_Discount,CH_META,Meta,Brand Awareness,Pan-India,1,"Leaky: High Signups, <8% 90d Repeat & LTV:CAC < 1.5x",Cut 85% Spend & Sunset Discount Bait
+CAMP_META_LAL,Meta_Lookalike_HighLTV,CH_META,Meta,Conversion,North,0,Core Performer (Healthy),Scale Selectively (+20% to +50%)
+CAMP_META_RET,Meta_DPA_Retargeting,CH_META,Meta,Retargeting,Pan-India,0,Top Performer (Scale),Scale Budget (+25% to +45%)
+CAMP_YT_CREATOR,YT_Creator_Routine_Reviews,CH_YT,YouTube Ads,Brand Awareness,South,0,Core Performer (Healthy),Scale Selectively (+20% to +50%)
+CAMP_YT_GIVEAWAY,YT_Skippable_Broad_Giveaway,CH_YT,YouTube Ads,Brand Awareness,East,1,"Leaky: High Signups, <8% 90d Repeat & LTV:CAC < 1.5x",Cut 85% Spend & Sunset Discount Bait
+UNATTRIBUTED,Organic / Unattributed Traffic,CH_ORG,Organic / Unattributed,Organic,Pan-India,0,Organic Baseline,Exclude from Paid ROAS

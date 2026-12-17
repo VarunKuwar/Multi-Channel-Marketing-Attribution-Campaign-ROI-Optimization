@@ -1,0 +1,3 @@
+Year,Quarter,Quarter_Num,Year_Quarter,impressions,clicks,spend_inr,signups,new_converted_customers,total_90d_revenue,blended_cac_inr,blended_90d_roas,prev_quarter_clicks,qoq_clicks_growth_pct,prev_quarter_cac_inr,quarter_over_quarter_cac_change_pct
+2026,Q1,1,2026-Q1,17567921.0,266807.0,4235578.84,61711,7798.0,25076194.21,543.16,5.92,,,,
+2026,Q2,2,2026-Q2,23281328.0,338600.0,4732431.86,86809,7034.0,20963755.36,672.79,4.43,266807.0,26.91,543.16,23.87

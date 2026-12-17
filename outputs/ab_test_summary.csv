@@ -1,0 +1,11 @@
+segment_type,segment_name,control_users,control_conversions,control_cvr_pct,variant_b_users,variant_b_conversions,variant_b_cvr_pct,abs_lift_pp,rel_lift_pct,z_statistic,p_value,ci_95_low_pp,ci_95_high_pp,verdict,is_significant
+Overall,All Traffic,81512,7385,9.06,81860,9416,11.503,2.443,26.96,16.2513,0.0,2.148,2.737,PASS (Statistically Significant),True
+Traffic_Type,Paid Campaigns Only,74064,6510,8.79,74456,8322,11.177,2.387,27.16,15.3434,0.0,2.083,2.692,PASS (Statistically Significant),True
+Device,Mobile,53600,4643,8.662,54029,5979,11.066,2.404,27.75,13.2216,0.0,2.048,2.76,PASS (Statistically Significant),True
+Device,Desktop,23032,2337,10.147,22920,2883,12.579,2.432,23.97,8.2139,0.0,1.852,3.012,PASS (Statistically Significant),True
+Device,Tablet,4880,405,8.299,4911,554,11.281,2.982,35.93,4.9627,7e-07,1.806,4.157,PASS (Statistically Significant),True
+Channel,Email/Affiliate,14105,1773,12.57,14010,2228,15.903,3.333,26.51,7.998,0.0,2.517,4.149,PASS (Statistically Significant),True
+Channel,Google Search,10117,1937,19.146,10414,2582,24.794,5.648,29.5,9.7646,0.0,4.518,6.777,PASS (Statistically Significant),True
+Channel,Meta,26819,1966,7.331,27126,2466,9.091,1.76,24.01,7.4441,0.0,1.297,2.223,PASS (Statistically Significant),True
+Channel,Organic / Unattributed,7448,875,11.748,7404,1094,14.776,3.028,25.77,5.4403,5e-08,1.938,4.118,PASS (Statistically Significant),True
+Channel,YouTube Ads,23023,834,3.622,22906,1046,4.566,0.944,26.06,5.1055,3.3e-07,0.582,1.306,PASS (Statistically Significant),True

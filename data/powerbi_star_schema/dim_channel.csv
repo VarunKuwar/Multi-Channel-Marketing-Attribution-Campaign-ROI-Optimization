@@ -1,0 +1,6 @@
+channel_id,channel_name,channel_type
+CH_EA,Email/Affiliate,Paid Acquisition
+CH_GS,Google Search,Paid Acquisition
+CH_META,Meta,Paid Acquisition
+CH_ORG,Organic / Unattributed,Unpaid / Organic
+CH_YT,YouTube Ads,Paid Acquisition

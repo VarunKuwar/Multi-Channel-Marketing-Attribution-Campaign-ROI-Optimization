@@ -1,0 +1,12 @@
+campaign_id,campaign_name,campaign_objective,target_region
+CAMP_GS_BRAND,GS_Brand_Exact_Search,Conversion,Pan-India
+CAMP_GS_CORE,GS_NonBrand_Skincare_Core,Conversion,West
+CAMP_GS_SHOP,GS_Shopping_Bestsellers,Conversion,South
+CAMP_META_RET,Meta_DPA_Retargeting,Retargeting,Pan-India
+CAMP_META_LAL,Meta_Lookalike_HighLTV,Conversion,North
+CAMP_META_FLASH,Meta_Broad_Flash50_Discount,Brand Awareness,Pan-India
+CAMP_YT_CREATOR,YT_Creator_Routine_Reviews,Brand Awareness,South
+CAMP_YT_GIVEAWAY,YT_Skippable_Broad_Giveaway,Brand Awareness,East
+CAMP_EA_PARTNER,Aff_Editorial_Wellness_Partners,Conversion,West
+CAMP_EA_VIP,Email_VIP_Referral_Winback,Retargeting,Pan-India
+CAMP_EA_COUPON,Aff_Coupon_Aggregator_Blasts,Conversion,North
